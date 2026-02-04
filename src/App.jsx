@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./App.css";
+import Answers from "./components/Answers";
 
 function App() {
   const [question, setquestion] = useState("");
@@ -24,7 +25,11 @@ function App() {
     );
 
     const data = await res.json();
-    const textOutput = data.outputs?.find((item) => item.type === "text")?.text;
+    let textOutput = data.outputs?.find((item) => item.type === "text")?.text;
+    textOutput = textOutput.split("* ");
+    textOutput = textOutput.map((item) => item.trim());
+
+    // console.log(textOutput)
 
     setmessages((prev) => [
       ...prev,
@@ -39,16 +44,29 @@ function App() {
 
         <div className="col-span-4 flex flex-col h-screen">
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-4 pb-28 text-left">
+          <div className="flex-1 overflow-y-auto px-4 pb-28 text-left pt-4">
             {messages.map((msg, index) => (
               <div
                 key={index}
                 className={`mb-2 ${
-                  msg.role === "user" ? "text-right" : "text-left"
+                  msg.role === "user" ? "text-right" : "text-left mr-4"
                 }`}
               >
                 <span className="inline-block bg-zinc-700/70 px-4 py-2 rounded-lg">
-                  {msg.text}
+                  {/* {msg.text} */}
+                  <ul>
+                    {Array.isArray(msg.text) ? (
+                      msg.text.map((item, index) => (
+                        <li key={index} index={index}>
+                          <Answers ans={item} index={index} />
+                        </li>
+                      ))
+                    ) : (
+                      <li index={index} key={index}>
+                        <Answers ans={msg.text} index={index}/>
+                      </li>
+                    )}
+                  </ul>
                 </span>
               </div>
             ))}
@@ -60,9 +78,11 @@ function App() {
               <input
                 className="h-full w-full p-3 bg-transparent outline-none text-white placeholder-zinc-400"
                 placeholder="Ask me Anything"
-                onChange={(event)=>setquestion(event.target.value)}
+                onChange={(event) => setquestion(event.target.value)}
               />
-              <button className="pr-5" onClick={askQuestion}>Ask</button>
+              <button className="pr-5" onClick={askQuestion}>
+                Ask
+              </button>
             </div>
           </div>
         </div>
