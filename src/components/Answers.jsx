@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import {checkheading, hasDoubleStarBold, removeDoubleStarBold, replaceheading} from "../helper"
-function Answers({ ans, index }) {
+function Answers({ ans, index, roleof }) {
 
   const [heading,setheading]=useState(false);
   const [answer,setanswer]=useState(ans)
   const [imp,setimp]=useState(false);
-  console.log(index)
+  //console.log(index)
   useEffect(()=>{
     if(checkheading(ans)){
         setheading(true);
@@ -20,8 +20,8 @@ function Answers({ ans, index }) {
   return (
     <>
         {
-        // index===0?<span className="text-3xl">{answer}</span>:
-        heading||imp?<span className="pt-2 text-lg block font-bold">{answer}</span>:<span>{answer}</span>}
+        index===0 && roleof==="bot"?<span className="text-2xl">{answer}</span>:
+        heading||imp?<span className="pt-2 block  font-semibold">{answer}</span>:<span className="text-zinc-300">{answer}</span>}
     </>
   )
 }
