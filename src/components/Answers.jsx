@@ -20,7 +20,7 @@ function Answers({ ans, index, roleof }) {
   return (
     <>
         {
-        index===0 && roleof==="bot"?<span className="text-2xl">{answer}</span>:
+        //index===0 && roleof==="bot"?<span className="text-2xl">{answer}</span>:
         heading||imp?<span className="pt-2 block  font-semibold">{answer}</span>:<span className="text-zinc-300">{answer}</span>}
     </>
   )
